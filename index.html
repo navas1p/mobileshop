@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Shop Manager Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .sidebar-item:hover {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1) 0%, transparent 100%);
+            border-left: 3px solid #3b82f6;
+        }
+        .sidebar-item.active {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.15) 0%, transparent 100%);
+            border-left: 3px solid #3b82f6;
+            color: #3b82f6;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-white shadow-xl z-50 transform transition-transform duration-300 lg:translate-x-0 -translate-x-full">
+        <div class="h-full flex flex-col">
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg text-gray-800">Mobile Shop</h1>
+                        <p class="text-xs text-gray-500">Management System</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 overflow-y-auto custom-scrollbar py-4">
+                <!-- Dashboard -->
+                <div class="px-4 mb-2">
+                    <button onclick="showSection('dashboard')" class="sidebar-item active w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-home w-5"></i>
+                        Dashboard
+                    </button>
+                </div>
+
+                <!-- Masters Section -->
+                <div class="px-4 mt-6 mb-2">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-4">Masters</p>
+                    
+                    <button onclick="showSection('business-profile')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-building w-5"></i>
+                        Business Profile
+                    </button>
+                    
+                    <button onclick="showSection('tax')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-percentage w-5"></i>
+                        Tax Management
+                    </button>
+                    
+                    <button onclick="showSection('customers')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-users w-5"></i>
+                        Customers
+                    </button>
+                    
+                    <button onclick="showSection('suppliers')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-truck w-5"></i>
+                        Suppliers
+                    </button>
+                    
+                    <button onclick="showSection('roles')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-user-shield w-5"></i>
+                        Roles
+                    </button>
+                    
+                    <button onclick="showSection('staff')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-id-card w-5"></i>
+                        Staff
+                    </button>
+                    
+                    <button onclick="showSection('products')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-box w-5"></i>
+                        Products
+                    </button>
+                    
+                    <button onclick="showSection('telecom')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-signal w-5"></i>
+                        Telecom
+                    </button>
+                    
+                    <button onclick="showSection('expense-types')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-wallet w-5"></i>
+                        Expense Types
+                    </button>
+                    
+                    <button onclick="showSection('receipt-types')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-receipt w-5"></i>
+                        Receipt Types
+                    </button>
+                </div>
+
+                <!-- Transactions Section -->
+                <div class="px-4 mt-6 mb-2">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-4">Transactions</p>
+                    
+                    <button onclick="showSection('sales')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-cash-register w-5 text-green-600"></i>
+                        Sales
+                    </button>
+                    
+                    <button onclick="showSection('purchases')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-shopping-cart w-5 text-blue-600"></i>
+                        Purchases
+                    </button>
+                    
+                    <button onclick="showSection('telecom-payment')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-mobile w-5 text-purple-600"></i>
+                        Telecom Payment
+                    </button>
+                    
+                    <button onclick="showSection('expenses')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-money-bill-wave w-5 text-red-600"></i>
+                        Expenses
+                    </button>
+                    
+                    <button onclick="showSection('receipts')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-file-invoice-dollar w-5 text-yellow-600"></i>
+                        Receipts
+                    </button>
+                    
+                    <button onclick="showSection('mobile-recharge')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-bolt w-5 text-orange-600"></i>
+                        Mobile Recharge
+                    </button>
+                    
+                    <button onclick="showSection('warranty')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-shield-alt w-5 text-indigo-600"></i>
+                        Warranty Claim
+                    </button>
+                    
+                    <button onclick="showSection('service-receipt')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-tools w-5 text-gray-600"></i>
+                        Service Receipt
+                    </button>
+                    
+                    <button onclick="showSection('service-delivery')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-check-circle w-5 text-teal-600"></i>
+                        Service Delivery
+                    </button>
+                </div>
+            </nav>
+
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-100">
+                <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold">
+                        AD
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-gray-800">Admin User</p>
+                        <p class="text-xs text-gray-500">Administrator</p>
+                    </div>
+                    <button class="text-gray-400 hover:text-red-600">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="lg:ml-64 min-h-screen transition-all duration-300">
+        <!-- Header -->
+        <header class="sticky top-0 z-40 glass-effect border-b border-gray-200 px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                    <h2 id="page-title" class="text-2xl font-bold text-gray-800">Dashboard</h2>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:flex items-center gap-2 px-4 py-2 bg-white rounded-lg border border-gray-200 shadow-sm">
+                        <i class="fas fa-calendar-alt text-gray-400"></i>
+                        <span class="text-sm text-gray-600" id="current-date"></span>
+                    </div>
+                    <button class="relative p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Container -->
+        <div class="p-6 max-w-7xl mx-auto">
+            
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section-content fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-blue-100 rounded-lg text-blue-600">
+                                <i class="fas fa-shopping-bag text-xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-green-600 bg-green-100 px-2 py-1 rounded-full">+12.5%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">AED 45,250</h3>
+                        <p class="text-sm text-gray-500 mt-1">Today's Sales</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-purple-100 rounded-lg text-purple-600">
+                                <i class="fas fa-box text-xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-red-600 bg-red-100 px-2 py-1 rounded-full">-2.4%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">1,245</h3>
+                        <p class="text-sm text-gray-500 mt-1">Total Products</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-green-100 rounded-lg text-green-600">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-green-600 bg-green-100 px-2 py-1 rounded-full">+8.1%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">856</h3>
+                        <p class="text-sm text-gray-500 mt-1">Total Customers</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-orange-100 rounded-lg text-orange-600">
+                                <i class="fas fa-tools text-xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded-full">Pending</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">23</h3>
+                        <p class="text-sm text-gray-500 mt-1">Service Requests</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Recent Sales</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3">Invoice</th>
+                                        <th class="px-4 py-3">Customer</th>
+                                        <th class="px-4 py-3">Amount</th>
+                                        <th class="px-4 py-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium text-blue-600">#INV-001</td>
+                                        <td class="px-4 py-3">Ahmed Hassan</td>
+                                        <td class="px-4 py-3">AED 3,500</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Paid</span></td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium text-blue-600">#INV-002</td>
+                                        <td class="px-4 py-3">Sarah Johnson</td>
+                                        <td class="px-4 py-3">AED 1,200</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Paid</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium text-blue-600">#INV-003</td>
+                                        <td class="px-4 py-3">Mohammed Ali</td>
+                                        <td class="px-4 py-3">AED 4,800</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">Pending</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Low Stock Alert</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-red-600">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">iPhone 15 Pro</p>
+                                        <p class="text-xs text-gray-500">Only 2 left in stock</p>
+                                    </div>
+                                </div>
+                                <button class="px-3 py-1 bg-red-600 text-white text-xs rounded-lg hover:bg-red-700">Restock</button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-orange-50 rounded-lg border border-orange-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-orange-600">
+                                        <i class="fas fa-headphones"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">AirPods Pro</p>
+                                        <p class="text-xs text-gray-500">Only 5 left in stock</p>
+                                    </div>
+                                </div>
+                                <button class="px-3 py-1 bg-orange-600 text-white text-xs rounded-lg hover:bg-orange-700">Restock</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Profile Section -->
+            <div id="business-profile" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Business Profile</h3>
+                            <p class="text-sm text-gray-500">Manage your business details and tax settings</p>
+                        </div>
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-save mr-2"></i>Save Changes
+                        </button>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Business Name</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter business name" value="Al Amin Mobile Shop">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">TRN Number</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter TRN number">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Invoice Address</label>
+                            <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="3" placeholder="Enter complete invoice address">Shop No. 12, Al Fahidi Street, Bur Dubai, Dubai, UAE</textarea>
+                        </div>
+
+                        <div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                            <input type="checkbox" id="taxEnabled" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500" checked>
+                            <label for="taxEnabled" class="text-sm font-medium text-gray-700 cursor-pointer">
+                                Enable Tax Calculation
+                                <span class="block text-xs text-gray-500 font-normal">If enabled, tax will be applicable to all sales transactions</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Management Section -->
+            <div id="tax" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Tax Management</h3>
+                            <p class="text-sm text-gray-500">Configure tax rates for your business</p>
+                        </div>
+                        <button onclick="openModal('addTaxModal')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Tax
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3">Tax Name</th>
+                                        <th class="px-4 py-3">Short Name</th>
+                                        <th class="px-4 py-3">Percentage</th>
+                                        <th class="px-4 py-3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium">Value Added Tax</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-gray-100 rounded text-xs">VAT</span></td>
+                                        <td class="px-4 py-3">5%</td>
+                                        <td class="px-4 py-3">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium">Tourist Tax</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-gray-100 rounded text-xs">TT</span></td>
+                                        <td class="px-4 py-3">10%</td>
+                                        <td class="px-4 py-3">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Section -->
+            <div id="customers" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Customer Management</h3>
+                            <p class="text-sm text-gray-500">Manage your customer database</p>
+                        </div>
+                        <button onclick="openModal('addCustomerModal')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Customer
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4 flex gap-4">
+                            <div class="relative flex-1 max-w-md">
+                                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                                <input type="text" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Search customers...">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3">Name</th>
+                                        <th class="px-4 py-3">Mobile Number</th>
+                                        <th class="px-4 py-3">Total Purchases</th>
+                                        <th class="px-4 py-3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium">Ahmed Hassan</td>
+                                        <td class="px-4 py-3">+971 50 123 4567</td>
+                                        <td class="px-4 py-3">AED 45,200</td>
+                                        <td class="px-4 py-3">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-eye"></i></button>
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium">Sarah Johnson</td>
+                                        <td class="px-4 py-3">+971 55 987 6543</td>
+                                        <td class="px-4 py-3">AED 12,800</td>
+                                        <td class="px-4 py-3">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-eye"></i></button>
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suppliers Section -->
+            <div id="suppliers" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Supplier Management</h3>
+                            <p class="text-sm text-gray-500">Track your suppliers and purchase history</p>
+                        </div>
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Supplier
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-xl">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">Active</span>
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-1">Tech Distributors LLC</h4>
+                                <p class="text-sm text-gray-500 mb-2"><i class="fas fa-map-marker-alt mr-1"></i>Deira, Dubai</p>
+                                <p class="text-sm text-gray-600"><i class="fas fa-phone mr-1"></i>+971 4 123 4567</p>
+                                <div class="mt-3 pt-3 border-t border-gray-100 flex justify-between">
+                                    <span class="text-xs text-gray-500">Total Orders: 45</span>
+                                    <button class="text-blue-600 text-sm hover:underline">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Section -->
+            <div id="staff" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Staff Management</h3>
+                            <p class="text-sm text-gray-500">Manage employee records and documents</p>
+                        </div>
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Staff
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3">Full Name</th>
+                                        <th class="px-4 py-3">Mobile</th>
+                                        <th class="px-4 py-3">Passport Expiry</th>
+                                        <th class="px-4 py-3">Emirates ID Expiry</th>
+                                        <th class="px-4 py-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium">Khalid Ibrahim</td>
+                                        <td class="px-4 py-3">+971 50 111 2222</td>
+                                        <td class="px-4 py-3 text-green-600">15 Dec 2026</td>
+                                        <td class="px-4 py-3 text-yellow-600">20 Mar 2025</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Active</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Product Management</h3>
+                            <p class="text-sm text-gray-500">Manage inventory, categories, brands and models</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                <i class="fas fa-tags mr-2"></i>Categories
+                            </button>
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                <i class="fas fa-copyright mr-2"></i>Brands
+                            </button>
+                            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                <i class="fas fa-plus mr-2"></i>Add Product
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                            <div class="p-4 border border-gray-200 rounded-lg">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
+                                        <i class="fas fa-image text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">iPhone 15 Pro</h4>
+                                        <p class="text-xs text-gray-500">Apple • Mobile Phones</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Barcode:</span>
+                                        <span class="font-mono">123456789</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Sales Price:</span>
+                                        <span class="font-bold text-green-600">AED 4,199</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Max Discount:</span>
+                                        <span class="text-orange-600">AED 200</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Warranty:</span>
+                                        <span>1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="mt-3 pt-3 border-t border-gray-100 flex justify-between">
+                                    <span class="text-xs text-gray-500">Stock: 15 units</span>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Transaction Section -->
+            <div id="sales" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-white">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800">New Sales Invoice</h3>
+                                <p class="text-sm text-gray-500">Create a new sales transaction</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-500">Invoice Number</p>
+                                <p class="text-2xl font-bold text-blue-600">#SAL-2024-001</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 space-y-6">
+                        <!-- Header Info -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Customer</label>
+                                <div class="flex gap-2">
+                                    <div class="relative flex-1">
+                                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                                        <select class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 appearance-none bg-white">
+                                            <option>Select Customer...</option>
+                                            <option>Ahmed Hassan - +971 50 123 4567</option>
+                                            <option>Sarah Johnson - +971 55 987 6543</option>
+                                        </select>
+                                    </div>
+                                    <button onclick="openModal('addCustomerModal')" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Staff Selection -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Sales Staff</label>
+                            <select class="w-full md:w-1/3 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option>Select Staff...</option>
+                                <option>Khalid Ibrahim</option>
+                                <option>Omar Farooq</option>
+                            </select>
+                        </div>
+
+                        <!-- Products Table -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-50 text-gray-600">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left">Product</th>
+                                        <th class="px-4 py-3 text-left">Color</th>
+                                        <th class="px-4 py-3 text-center w-24">Qty</th>
+                                        <th class="px-4 py-3 text-right">Unit Price</th>
+                                        <th class="px-4 py-3 text-right">Total</th>
+                                        <th class="px-4 py-3 w-10"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="salesItems">
+                                    <tr class="border-b">
+                                        <td class="px-4 py-3">
+                                            <div class="relative">
+                                                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                                                <input type="text" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm" placeholder="Search product..." value="iPhone 15 Pro">
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" placeholder="Color" value="Natural Titanium">
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-center text-sm" value="1" min="1">
+                                        </td>
+                                        <td class="px-4 py-3 text-right font-medium">AED 4,199</td>
+                                        <td class="px-4 py-3 text-right font-bold">AED 4,199</td>
+                                        <td class="px-4 py-3 text-center">
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-times"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <button class="w-full py-3 text-blue-600 hover:bg-blue-50 border-t border-gray-200 text-sm font-medium">
+                                <i class="fas fa-plus mr-2"></i>Add Another Product
+                            </button>
+                        </div>
+
+                        <!-- Totals -->
+                        <div class="flex flex-col md:flex-row justify-between gap-6">
+                            <div class="md:w-1/3">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Discount Amount (AED)</label>
+                                <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="0.00">
+                            </div>
+                            <div class="md:w-1/3 space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Subtotal:</span>
+                                    <span class="font-medium">AED 4,199.00</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">VAT (5%):</span>
+                                    <span class="font-medium">AED 209.95</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Discount:</span>
+                                    <span class="font-medium text-red-600">- AED 0.00</span>
+                                </div>
+                                <div class="border-t pt-2 flex justify-between text-lg font-bold">
+                                    <span>Total:</span>
+                                    <span class="text-blue-600">AED 4,408.95</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Payment Method</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center gap-2 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 flex-1">
+                                        <input type="radio" name="payment" value="cash" class="text-blue-600" checked>
+                                        <i class="fas fa-money-bill-wave text-green-600"></i>
+                                        <span class="text-sm font-medium">Cash</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 flex-1">
+                                        <input type="radio" name="payment" value="card" class="text-blue-600">
+                                        <i class="fas fa-credit-card text-blue-600"></i>
+                                        <span class="text-sm font-medium">Card</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="flex items-end">
+                                <button class="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl">
+                                    <i class="fas fa-check-circle mr-2"></i>Complete Sale
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchases Section -->
+            <div id="purchases" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">New Purchase Order</h3>
+                            <p class="text-sm text-gray-500">Record stock purchases from suppliers</p>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Invoice No</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="Supplier Invoice #">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Supplier</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                    <option>Select Supplier...</option>
+                                    <option>Tech Distributors LLC</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left">Product</th>
+                                        <th class="px-4 py-3 text-center w-24">Qty</th>
+                                        <th class="px-4 py-3 text-right">Unit Price</th>
+                                        <th class="px-4 py-3 text-right">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="px-4 py-3">
+                                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg" placeholder="Search or enter product">
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-center" value="10">
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-right" value="3500">
+                                        </td>
+                                        <td class="px-4 py-3 text-right font-bold">AED 35,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <div class="w-full md:w-1/3 space-y-2">
+                                <div class="flex justify-between text-lg font-bold border-t pt-2">
+                                    <span>Total:</span>
+                                    <span class="text-blue-600">AED 35,000.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">
+                                <i class="fas fa-save mr-2"></i>Save Purchase
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Recharge Section -->
+            <div id="mobile-recharge" class="section-content hidden fade-in">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100">
+                        <div class="p-6 border-b border-gray-100">
+                            <h3 class="text-lg font-bold text-gray-800">Mobile Recharge</h3>
+                            <p class="text-sm text-gray-500">Process mobile top-up transactions</p>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Select Telecom Provider</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg" onchange="updateBalance()">
+                                    <option value="">Select Provider...</option>
+                                    <option value="etisalat">Etisalat</option>
+                                    <option value="du">DU</option>
+                                    <option value="virgin">Virgin Mobile</option>
+                                </select>
+                            </div>
+
+                            <div id="balanceDisplay" class="hidden p-4 bg-blue-50 rounded-lg border border-blue-100">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-700">Current Balance:</span>
+                                    <span class="text-2xl font-bold text-blue-600" id="balanceAmount">AED 0.00</span>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Total Payments - Total Recharges</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Mobile Number</label>
+                                    <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="05X XXX XXXX">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Recharge Amount (AED)</label>
+                                    <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="0.00">
+                                </div>
+                            </div>
+
+                            <button class="w-full py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700">
+                                <i class="fas fa-bolt mr-2"></i>Process Recharge
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                        <div class="p-6 border-b border-gray-100">
+                            <h3 class="text-lg font-bold text-gray-800">Recent Recharges</h3>
+                        </div>
+                        <div class="p-4 space-y-3">
+                            <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <div class="flex justify-between items-start mb-1">
+                                    <span class="font-semibold text-sm">Etisalat</span>
+                                    <span class="text-xs text-gray-500">2 min ago</span>
+                                </div>
+                                <p class="text-sm text-gray-600">055 123 4567</p>
+                                <p class="text-sm font-bold text-purple-600 mt-1">AED 50.00</p>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <div class="flex justify-between items-start mb-1">
+                                    <span class="font-semibold text-sm">DU</span>
+                                    <span class="text-xs text-gray-500">15 min ago</span>
+                                </div>
+                                <p class="text-sm text-gray-600">052 987 6543</p>
+                                <p class="text-sm font-bold text-purple-600 mt-1">AED 100.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warranty Claim Section -->
+            <div id="warranty" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800">Warranty Claim</h3>
+                        <p class="text-sm text-gray-500">Process customer warranty requests</p>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Invoice Number</label>
+                                <div class="flex gap-2">
+                                    <input type="text" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg" placeholder="Enter invoice number">
+                                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                        <i class="fas fa-search"></i> Find
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="invoiceDetails" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <h4 class="font-semibold text-gray-800 mb-3">Invoice Details</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                                <div>
+                                    <p class="text-gray-500">Customer</p>
+                                    <p class="font-medium">Ahmed Hassan</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Mobile</p>
+                                    <p class="font-medium">+971 50 123 4567</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Product</p>
+                                    <p class="font-medium">iPhone 15 Pro</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Purchase Date</p>
+                                    <p class="font-medium">15 Jan 2024</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Issue Description</label>
+                            <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg" rows="4" placeholder="Describe the issue in detail..."></textarea>
+                        </div>
+
+                        <button class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700">
+                            <i class="fas fa-paper-plane mr-2"></i>Submit Claim
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Receipt Section -->
+            <div id="service-receipt" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">New Service Request</h3>
+                            <p class="text-sm text-gray-500">Create repair/service ticket</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">Track Number</p>
+                            <p class="text-xl font-bold text-gray-800">#SRV-2024-089</p>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Product Track Number</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="IMEI or Serial Number">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                    <option>Mobile Phone</option>
+                                    <option>Tablet</option>
+                                    <option>Accessory</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Brand</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                    <option>Apple</option>
+                                    <option>Samsung</option>
+                                    <option>Huawei</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Complaint Details</label>
+                            <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg" rows="4" placeholder="Detailed description of the problem..."></textarea>
+                        </div>
+
+                        <button class="px-6 py-3 bg-gray-600 text-white rounded-lg font-semibold hover:bg-gray-700">
+                            <i class="fas fa-save mr-2"></i>Create Service Ticket
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Delivery Section -->
+            <div id="service-delivery" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800">Service Delivery / Invoice</h3>
+                        <p class="text-sm text-gray-500">Complete repair and handover to customer</p>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Track Number</label>
+                            <div class="flex gap-2">
+                                <input type="text" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg" placeholder="Enter service track number">
+                                <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">
+                                    <i class="fas fa-search"></i> Find
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <h4 class="font-semibold text-gray-800 mb-3">Service Details</h4>
+                            <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+                                <div>
+                                    <p class="text-gray-500">Customer</p>
+                                    <p class="font-medium">Ahmed Hassan</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Product</p>
+                                    <p class="font-medium">iPhone 14 Pro</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Received Date</p>
+                                    <p class="font-medium">01 Feb 2024</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Complaint</p>
+                                    <p class="font-medium">Screen Replacement</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Service Status</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center gap-2 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-green-50 flex-1">
+                                        <input type="radio" name="serviceStatus" value="yes" class="text-green-600">
+                                        <i class="fas fa-check-circle text-green-600"></i>
+                                        <span class="text-sm font-medium">Repaired</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-red-50 flex-1">
+                                        <input type="radio" name="serviceStatus" value="no" class="text-red-600">
+                                        <i class="fas fa-times-circle text-red-600"></i>
+                                        <span class="text-sm font-medium">Not Repaired</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Service Cost (AED)</label>
+                                <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <button class="px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-700">
+                            <i class="fas fa-handshake mr-2"></i>Complete & Deliver
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expenses Section -->
+            <div id="expenses" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-800">Expense Entry</h3>
+                        <button class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                            <i class="fas fa-plus mr-2"></i>Add Expense
+                        </button>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Invoice No</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="Expense Invoice #">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Expense Type</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                    <option>Rent</option>
+                                    <option>Electricity</option>
+                                    <option>Salaries</option>
+                                    <option>Maintenance</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Amount (AED)</label>
+                                <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="0.00">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Narration</label>
+                            <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg" rows="2" placeholder="Additional details..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder sections for other modules -->
+            <div id="roles" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Role Management</h3>
+                    <p class="text-gray-500 mb-4">Configure user roles and module permissions</p>
+                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">Configure Roles</button>
+                </div>
+            </div>
+
+            <div id="telecom" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 text-2xl mx-auto mb-4">
+                        <i class="fas fa-signal"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Telecom Providers</h3>
+                    <p class="text-gray-500 mb-4">Manage telecom companies for recharge services</p>
+                    <button class="px-4 py-2 bg-purple-600 text-white rounded-lg">Add Provider</button>
+                </div>
+            </div>
+
+            <div id="telecom-payment" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Telecom Payment</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                            <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Select Company</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                <option>Etisalat</option>
+                                <option>DU</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Amount (AED)</label>
+                            <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="0.00">
+                        </div>
+                    </div>
+                    <button class="mt-4 px-6 py-2 bg-purple-600 text-white rounded-lg">Record Payment</button>
+                </div>
+            </div>
+
+            <div id="receipts" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Receipt Entry</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                            <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Receipt Type</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                <option>Service Income</option>
+                                <option>Other Income</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Amount (AED)</label>
+                            <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="0.00">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Narration</label>
+                            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="Description">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="expense-types" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-600 text-2xl mx-auto mb-4">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Expense Types</h3>
+                    <p class="text-gray-500">Manage expense categories</p>
+                </div>
+            </div>
+
+            <div id="receipt-types" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600 text-2xl mx-auto mb-4">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Receipt Types</h3>
+                    <p class="text-gray-500">Manage additional income types</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Add Customer Modal -->
+    <div id="addCustomerModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gray-800">Add New Customer</h3>
+                <button onclick="closeModal('addCustomerModal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Enter customer name">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Mobile Number</label>
+                    <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="+971 XX XXX XXXX">
+                </div>
+                <div class="flex gap-3 Now I'll create the comprehensive HTML prototype for your mobile shop management application. This will be a complete, interactive single-page application that showcases all your modules with modern UI/UX design.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Shop Manager Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .sidebar-item:hover {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1) 0%, transparent 100%);
+            border-left: 3px solid #3b82f6;
+        }
+        .sidebar-item.active {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.15) 0%, transparent 100%);
+            border-left: 3px solid #3b82f6;
+            color: #3b82f6;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-white shadow-xl z-50 transform transition-transform duration-300 lg:translate-x-0 -translate-x-full">
+        <div class="h-full flex flex-col">
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg text-gray-800">Mobile Shop</h1>
+                        <p class="text-xs text-gray-500">Management System</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 overflow-y-auto custom-scrollbar py-4">
+                <!-- Dashboard -->
+                <div class="px-4 mb-2">
+                    <button onclick="showSection('dashboard')" class="sidebar-item active w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-home w-5"></i>
+                        Dashboard
+                    </button>
+                </div>
+
+                <!-- Masters Section -->
+                <div class="px-4 mt-6 mb-2">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-4">Masters</p>
+                    
+                    <button onclick="showSection('business-profile')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-building w-5"></i>
+                        Business Profile
+                    </button>
+                    
+                    <button onclick="showSection('tax')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-percentage w-5"></i>
+                        Tax Management
+                    </button>
+                    
+                    <button onclick="showSection('customers')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-users w-5"></i>
+                        Customers
+                    </button>
+                    
+                    <button onclick="showSection('suppliers')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-truck w-5"></i>
+                        Suppliers
+                    </button>
+                    
+                    <button onclick="showSection('roles')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-user-shield w-5"></i>
+                        Roles
+                    </button>
+                    
+                    <button onclick="showSection('staff')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-id-card w-5"></i>
+                        Staff
+                    </button>
+                    
+                    <button onclick="showSection('products')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-box w-5"></i>
+                        Products
+                    </button>
+                    
+                    <button onclick="showSection('telecom')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-signal w-5"></i>
+                        Telecom
+                    </button>
+                    
+                    <button onclick="showSection('expense-types')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-wallet w-5"></i>
+                        Expense Types
+                    </button>
+                    
+                    <button onclick="showSection('receipt-types')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-receipt w-5"></i>
+                        Receipt Types
+                    </button>
+                </div>
+
+                <!-- Transactions Section -->
+                <div class="px-4 mt-6 mb-2">
+                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-4">Transactions</p>
+                    
+                    <button onclick="showSection('sales')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-cash-register w-5 text-green-600"></i>
+                        Sales
+                    </button>
+                    
+                    <button onclick="showSection('purchases')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-shopping-cart w-5 text-blue-600"></i>
+                        Purchases
+                    </button>
+                    
+                    <button onclick="showSection('telecom-payment')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-mobile w-5 text-purple-600"></i>
+                        Telecom Payment
+                    </button>
+                    
+                    <button onclick="showSection('expenses')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-money-bill-wave w-5 text-red-600"></i>
+                        Expenses
+                    </button>
+                    
+                    <button onclick="showSection('receipts')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-file-invoice-dollar w-5 text-yellow-600"></i>
+                        Receipts
+                    </button>
+                    
+                    <button onclick="showSection('mobile-recharge')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-bolt w-5 text-orange-600"></i>
+                        Mobile Recharge
+                    </button>
+                    
+                    <button onclick="showSection('warranty')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-shield-alt w-5 text-indigo-600"></i>
+                        Warranty Claim
+                    </button>
+                    
+                    <button onclick="showSection('service-receipt')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-tools w-5 text-gray-600"></i>
+                        Service Receipt
+                    </button>
+                    
+                    <button onclick="showSection('service-delivery')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-600 transition-all">
+                        <i class="fas fa-check-circle w-5 text-teal-600"></i>
+                        Service Delivery
+                    </button>
+                </div>
+            </nav>
+
+            <!-- User Profile -->
+            <div class="p-4 border-t border-gray-100">
+                <div class="flex items-center gap-3 p-3 rounded-lg bg-gray-50">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold">
+                        AD
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-gray-800">Admin User</p>
+                        <p class="text-xs text-gray-500">Administrator</p>
+                    </div>
+                    <button class="text-gray-400 hover:text-red-600">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="lg:ml-64 min-h-screen transition-all duration-300">
+        <!-- Header -->
+        <header class="sticky top-0 z-40 glass-effect border-b border-gray-200 px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                    <h2 id="page-title" class="text-2xl font-bold text-gray-800">Dashboard</h2>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:flex items-center gap-2 px-4 py-2 bg-white rounded-lg border border-gray-200 shadow-sm">
+                        <i class="fas fa-calendar-alt text-gray-400"></i>
+                        <span class="text-sm text-gray-600" id="current-date"></span>
+                    </div>
+                    <button class="relative p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-bell text-gray-600"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Container -->
+        <div class="p-6 max-w-7xl mx-auto">
+            
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section-content fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-blue-100 rounded-lg text-blue-600">
+                                <i class="fas fa-shopping-bag text-xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-green-600 bg-green-100 px-2 py-1 rounded-full">+12.5%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">AED 45,250</h3>
+                        <p class="text-sm text-gray-500 mt-1">Today's Sales</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-purple-100 rounded-lg text-purple-600">
+                                <i class="fas fa-box text-xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-red-600 bg-red-100 px-2 py-1 rounded-full">-2.4%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">1,245</h3>
+                        <p class="text-sm text-gray-500 mt-1">Total Products</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-green-100 rounded-lg text-green-600">
+                                <i class="fas fa-users text-xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-green-600 bg-green-100 px-2 py-1 rounded-full">+8.1%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">856</h3>
+                        <p class="text-sm text-gray-500 mt-1">Total Customers</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-orange-100 rounded-lg text-orange-600">
+                                <i class="fas fa-tools text-xl"></i>
+                            </div>
+                            <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded-full">Pending</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">23</h3>
+                        <p class="text-sm text-gray-500 mt-1">Service Requests</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Recent Sales</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3">Invoice</th>
+                                        <th class="px-4 py-3">Customer</th>
+                                        <th class="px-4 py-3">Amount</th>
+                                        <th class="px-4 py-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium text-blue-600">#INV-001</td>
+                                        <td class="px-4 py-3">Ahmed Hassan</td>
+                                        <td class="px-4 py-3">AED 3,500</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Paid</span></td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium text-blue-600">#INV-002</td>
+                                        <td class="px-4 py-3">Sarah Johnson</td>
+                                        <td class="px-4 py-3">AED 1,200</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Paid</span></td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium text-blue-600">#INV-003</td>
+                                        <td class="px-4 py-3">Mohammed Ali</td>
+                                        <td class="px-4 py-3">AED 4,800</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">Pending</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Low Stock Alert</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-red-600">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">iPhone 15 Pro</p>
+                                        <p class="text-xs text-gray-500">Only 2 left in stock</p>
+                                    </div>
+                                </div>
+                                <button class="px-3 py-1 bg-red-600 text-white text-xs rounded-lg hover:bg-red-700">Restock</button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-orange-50 rounded-lg border border-orange-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-orange-600">
+                                        <i class="fas fa-headphones"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">AirPods Pro</p>
+                                        <p class="text-xs text-gray-500">Only 5 left in stock</p>
+                                    </div>
+                                </div>
+                                <button class="px-3 py-1 bg-orange-600 text-white text-xs rounded-lg hover:bg-orange-700">Restock</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Profile Section -->
+            <div id="business-profile" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Business Profile</h3>
+                            <p class="text-sm text-gray-500">Manage your business details and tax settings</p>
+                        </div>
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-save mr-2"></i>Save Changes
+                        </button>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Business Name</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter business name" value="Al Amin Mobile Shop">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">TRN Number</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter TRN number">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Invoice Address</label>
+                            <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="3" placeholder="Enter complete invoice address">Shop No. 12, Al Fahidi Street, Bur Dubai, Dubai, UAE</textarea>
+                        </div>
+
+                        <div class="flex items-center gap-3 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                            <input type="checkbox" id="taxEnabled" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500" checked>
+                            <label for="taxEnabled" class="text-sm font-medium text-gray-700 cursor-pointer">
+                                Enable Tax Calculation
+                                <span class="block text-xs text-gray-500 font-normal">If enabled, tax will be applicable to all sales transactions</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Management Section -->
+            <div id="tax" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Tax Management</h3>
+                            <p class="text-sm text-gray-500">Configure tax rates for your business</p>
+                        </div>
+                        <button onclick="openModal('addTaxModal')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Tax
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3">Tax Name</th>
+                                        <th class="px-4 py-3">Short Name</th>
+                                        <th class="px-4 py-3">Percentage</th>
+                                        <th class="px-4 py-3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium">Value Added Tax</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-gray-100 rounded text-xs">VAT</span></td>
+                                        <td class="px-4 py-3">5%</td>
+                                        <td class="px-4 py-3">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium">Tourist Tax</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-gray-100 rounded text-xs">TT</span></td>
+                                        <td class="px-4 py-3">10%</td>
+                                        <td class="px-4 py-3">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Section -->
+            <div id="customers" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Customer Management</h3>
+                            <p class="text-sm text-gray-500">Manage your customer database</p>
+                        </div>
+                        <button onclick="openModal('addCustomerModal')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Customer
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-4 flex gap-4">
+                            <div class="relative flex-1 max-w-md">
+                                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                                <input type="text" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Search customers...">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3">Name</th>
+                                        <th class="px-4 py-3">Mobile Number</th>
+                                        <th class="px-4 py-3">Total Purchases</th>
+                                        <th class="px-4 py-3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium">Ahmed Hassan</td>
+                                        <td class="px-4 py-3">+971 50 123 4567</td>
+                                        <td class="px-4 py-3">AED 45,200</td>
+                                        <td class="px-4 py-3">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-eye"></i></button>
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium">Sarah Johnson</td>
+                                        <td class="px-4 py-3">+971 55 987 6543</td>
+                                        <td class="px-4 py-3">AED 12,800</td>
+                                        <td class="px-4 py-3">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-eye"></i></button>
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suppliers Section -->
+            <div id="suppliers" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Supplier Management</h3>
+                            <p class="text-sm text-gray-500">Track your suppliers and purchase history</p>
+                        </div>
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Supplier
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-xl">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">Active</span>
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-1">Tech Distributors LLC</h4>
+                                <p class="text-sm text-gray-500 mb-2"><i class="fas fa-map-marker-alt mr-1"></i>Deira, Dubai</p>
+                                <p class="text-sm text-gray-600"><i class="fas fa-phone mr-1"></i>+971 4 123 4567</p>
+                                <div class="mt-3 pt-3 border-t border-gray-100 flex justify-between">
+                                    <span class="text-xs text-gray-500">Total Orders: 45</span>
+                                    <button class="text-blue-600 text-sm hover:underline">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Section -->
+            <div id="staff" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Staff Management</h3>
+                            <p class="text-sm text-gray-500">Manage employee records and documents</p>
+                        </div>
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>Add Staff
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3">Full Name</th>
+                                        <th class="px-4 py-3">Mobile</th>
+                                        <th class="px-4 py-3">Passport Expiry</th>
+                                        <th class="px-4 py-3">Emirates ID Expiry</th>
+                                        <th class="px-4 py-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="px-4 py-3 font-medium">Khalid Ibrahim</td>
+                                        <td class="px-4 py-3">+971 50 111 2222</td>
+                                        <td class="px-4 py-3 text-green-600">15 Dec 2026</td>
+                                        <td class="px-4 py-3 text-yellow-600">20 Mar 2025</td>
+                                        <td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Active</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Product Management</h3>
+                            <p class="text-sm text-gray-500">Manage inventory, categories, brands and models</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                <i class="fas fa-tags mr-2"></i>Categories
+                            </button>
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                <i class="fas fa-copyright mr-2"></i>Brands
+                            </button>
+                            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                <i class="fas fa-plus mr-2"></i>Add Product
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                            <div class="p-4 border border-gray-200 rounded-lg">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
+                                        <i class="fas fa-image text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">iPhone 15 Pro</h4>
+                                        <p class="text-xs text-gray-500">Apple • Mobile Phones</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Barcode:</span>
+                                        <span class="font-mono">123456789</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Sales Price:</span>
+                                        <span class="font-bold text-green-600">AED 4,199</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Max Discount:</span>
+                                        <span class="text-orange-600">AED 200</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-500">Warranty:</span>
+                                        <span>1 Year</span>
+                                    </div>
+                                </div>
+                                <div class="mt-3 pt-3 border-t border-gray-100 flex justify-between">
+                                    <span class="text-xs text-gray-500">Stock: 15 units</span>
+                                    <div class="flex gap-2">
+                                        <button class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Transaction Section -->
+            <div id="sales" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-white">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800">New Sales Invoice</h3>
+                                <p class="text-sm text-gray-500">Create a new sales transaction</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-500">Invoice Number</p>
+                                <p class="text-2xl font-bold text-blue-600">#SAL-2024-001</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 space-y-6">
+                        <!-- Header Info -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Customer</label>
+                                <div class="flex gap-2">
+                                    <div class="relative flex-1">
+                                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                                        <select class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 appearance-none bg-white">
+                                            <option>Select Customer...</option>
+                                            <option>Ahmed Hassan - +971 50 123 4567</option>
+                                            <option>Sarah Johnson - +971 55 987 6543</option>
+                                        </select>
+                                    </div>
+                                    <button onclick="openModal('addCustomerModal')" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                                        <i class="fas fa-plus"></i> Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Staff Selection -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Sales Staff</label>
+                            <select class="w-full md:w-1/3 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option>Select Staff...</option>
+                                <option>Khalid Ibrahim</option>
+                                <option>Omar Farooq</option>
+                            </select>
+                        </div>
+
+                        <!-- Products Table -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-50 text-gray-600">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left">Product</th>
+                                        <th class="px-4 py-3 text-left">Color</th>
+                                        <th class="px-4 py-3 text-center w-24">Qty</th>
+                                        <th class="px-4 py-3 text-right">Unit Price</th>
+                                        <th class="px-4 py-3 text-right">Total</th>
+                                        <th class="px-4 py-3 w-10"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="salesItems">
+                                    <tr class="border-b">
+                                        <td class="px-4 py-3">
+                                            <div class="relative">
+                                                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                                                <input type="text" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm" placeholder="Search product..." value="iPhone 15 Pro">
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" placeholder="Color" value="Natural Titanium">
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-center text-sm" value="1" min="1">
+                                        </td>
+                                        <td class="px-4 py-3 text-right font-medium">AED 4,199</td>
+                                        <td class="px-4 py-3 text-right font-bold">AED 4,199</td>
+                                        <td class="px-4 py-3 text-center">
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-times"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <button class="w-full py-3 text-blue-600 hover:bg-blue-50 border-t border-gray-200 text-sm font-medium">
+                                <i class="fas fa-plus mr-2"></i>Add Another Product
+                            </button>
+                        </div>
+
+                        <!-- Totals -->
+                        <div class="flex flex-col md:flex-row justify-between gap-6">
+                            <div class="md:w-1/3">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Discount Amount (AED)</label>
+                                <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="0.00">
+                            </div>
+                            <div class="md:w-1/3 space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Subtotal:</span>
+                                    <span class="font-medium">AED 4,199.00</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">VAT (5%):</span>
+                                    <span class="font-medium">AED 209.95</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Discount:</span>
+                                    <span class="font-medium text-red-600">- AED 0.00</span>
+                                </div>
+                                <div class="border-t pt-2 flex justify-between text-lg font-bold">
+                                    <span>Total:</span>
+                                    <span class="text-blue-600">AED 4,408.95</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Payment Method</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center gap-2 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 flex-1">
+                                        <input type="radio" name="payment" value="cash" class="text-blue-600" checked>
+                                        <i class="fas fa-money-bill-wave text-green-600"></i>
+                                        <span class="text-sm font-medium">Cash</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 flex-1">
+                                        <input type="radio" name="payment" value="card" class="text-blue-600">
+                                        <i class="fas fa-credit-card text-blue-600"></i>
+                                        <span class="text-sm font-medium">Card</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="flex items-end">
+                                <button class="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl">
+                                    <i class="fas fa-check-circle mr-2"></i>Complete Sale
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchases Section -->
+            <div id="purchases" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">New Purchase Order</h3>
+                            <p class="text-sm text-gray-500">Record stock purchases from suppliers</p>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Invoice No</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="Supplier Invoice #">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Supplier</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                    <option>Select Supplier...</option>
+                                    <option>Tech Distributors LLC</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left">Product</th>
+                                        <th class="px-4 py-3 text-center w-24">Qty</th>
+                                        <th class="px-4 py-3 text-right">Unit Price</th>
+                                        <th class="px-4 py-3 text-right">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="px-4 py-3">
+                                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg" placeholder="Search or enter product">
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-center" value="10">
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-right" value="3500">
+                                        </td>
+                                        <td class="px-4 py-3 text-right font-bold">AED 35,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <div class="w-full md:w-1/3 space-y-2">
+                                <div class="flex justify-between text-lg font-bold border-t pt-2">
+                                    <span>Total:</span>
+                                    <span class="text-blue-600">AED 35,000.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">
+                                <i class="fas fa-save mr-2"></i>Save Purchase
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Recharge Section -->
+            <div id="mobile-recharge" class="section-content hidden fade-in">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100">
+                        <div class="p-6 border-b border-gray-100">
+                            <h3 class="text-lg font-bold text-gray-800">Mobile Recharge</h3>
+                            <p class="text-sm text-gray-500">Process mobile top-up transactions</p>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Select Telecom Provider</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg" onchange="updateBalance()">
+                                    <option value="">Select Provider...</option>
+                                    <option value="etisalat">Etisalat</option>
+                                    <option value="du">DU</option>
+                                    <option value="virgin">Virgin Mobile</option>
+                                </select>
+                            </div>
+
+                            <div id="balanceDisplay" class="hidden p-4 bg-blue-50 rounded-lg border border-blue-100">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm font-medium text-gray-700">Current Balance:</span>
+                                    <span class="text-2xl font-bold text-blue-600" id="balanceAmount">AED 0.00</span>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Total Payments - Total Recharges</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Mobile Number</label>
+                                    <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="05X XXX XXXX">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Recharge Amount (AED)</label>
+                                    <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="0.00">
+                                </div>
+                            </div>
+
+                            <button class="w-full py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700">
+                                <i class="fas fa-bolt mr-2"></i>Process Recharge
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                        <div class="p-6 border-b border-gray-100">
+                            <h3 class="text-lg font-bold text-gray-800">Recent Recharges</h3>
+                        </div>
+                        <div class="p-4 space-y-3">
+                            <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <div class="flex justify-between items-start mb-1">
+                                    <span class="font-semibold text-sm">Etisalat</span>
+                                    <span class="text-xs text-gray-500">2 min ago</span>
+                                </div>
+                                <p class="text-sm text-gray-600">055 123 4567</p>
+                                <p class="text-sm font-bold text-purple-600 mt-1">AED 50.00</p>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <div class="flex justify-between items-start mb-1">
+                                    <span class="font-semibold text-sm">DU</span>
+                                    <span class="text-xs text-gray-500">15 min ago</span>
+                                </div>
+                                <p class="text-sm text-gray-600">052 987 6543</p>
+                                <p class="text-sm font-bold text-purple-600 mt-1">AED 100.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warranty Claim Section -->
+            <div id="warranty" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800">Warranty Claim</h3>
+                        <p class="text-sm text-gray-500">Process customer warranty requests</p>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Invoice Number</label>
+                                <div class="flex gap-2">
+                                    <input type="text" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg" placeholder="Enter invoice number">
+                                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                        <i class="fas fa-search"></i> Find
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="invoiceDetails" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <h4 class="font-semibold text-gray-800 mb-3">Invoice Details</h4>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                                <div>
+                                    <p class="text-gray-500">Customer</p>
+                                    <p class="font-medium">Ahmed Hassan</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Mobile</p>
+                                    <p class="font-medium">+971 50 123 4567</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Product</p>
+                                    <p class="font-medium">iPhone 15 Pro</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Purchase Date</p>
+                                    <p class="font-medium">15 Jan 2024</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Issue Description</label>
+                            <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg" rows="4" placeholder="Describe the issue in detail..."></textarea>
+                        </div>
+
+                        <button class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700">
+                            <i class="fas fa-paper-plane mr-2"></i>Submit Claim
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Receipt Section -->
+            <div id="service-receipt" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">New Service Request</h3>
+                            <p class="text-sm text-gray-500">Create repair/service ticket</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">Track Number</p>
+                            <p class="text-xl font-bold text-gray-800">#SRV-2024-089</p>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Product Track Number</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="IMEI or Serial Number">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                    <option>Mobile Phone</option>
+                                    <option>Tablet</option>
+                                    <option>Accessory</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Brand</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                    <option>Apple</option>
+                                    <option>Samsung</option>
+                                    <option>Huawei</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Complaint Details</label>
+                            <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg" rows="4" placeholder="Detailed description of the problem..."></textarea>
+                        </div>
+
+                        <button class="px-6 py-3 bg-gray-600 text-white rounded-lg font-semibold hover:bg-gray-700">
+                            <i class="fas fa-save mr-2"></i>Create Service Ticket
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Delivery Section -->
+            <div id="service-delivery" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-800">Service Delivery / Invoice</h3>
+                        <p class="text-sm text-gray-500">Complete repair and handover to customer</p>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Track Number</label>
+                            <div class="flex gap-2">
+                                <input type="text" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg" placeholder="Enter service track number">
+                                <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">
+                                    <i class="fas fa-search"></i> Find
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <h4 class="font-semibold text-gray-800 mb-3">Service Details</h4>
+                            <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+                                <div>
+                                    <p class="text-gray-500">Customer</p>
+                                    <p class="font-medium">Ahmed Hassan</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Product</p>
+                                    <p class="font-medium">iPhone 14 Pro</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Received Date</p>
+                                    <p class="font-medium">01 Feb 2024</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500">Complaint</p>
+                                    <p class="font-medium">Screen Replacement</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Service Status</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center gap-2 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-green-50 flex-1">
+                                        <input type="radio" name="serviceStatus" value="yes" class="text-green-600">
+                                        <i class="fas fa-check-circle text-green-600"></i>
+                                        <span class="text-sm font-medium">Repaired</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-red-50 flex-1">
+                                        <input type="radio" name="serviceStatus" value="no" class="text-red-600">
+                                        <i class="fas fa-times-circle text-red-600"></i>
+                                        <span class="text-sm font-medium">Not Repaired</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Service Cost (AED)</label>
+                                <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <button class="px-6 py-3 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-700">
+                            <i class="fas fa-handshake mr-2"></i>Complete & Deliver
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expenses Section -->
+            <div id="expenses" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-800">Expense Entry</h3>
+                        <button class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                            <i class="fas fa-plus mr-2"></i>Add Expense
+                        </button>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                                <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Invoice No</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="Expense Invoice #">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Expense Type</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                    <option>Rent</option>
+                                    <option>Electricity</option>
+                                    <option>Salaries</option>
+                                    <option>Maintenance</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Amount (AED)</label>
+                                <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="0.00">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Narration</label>
+                            <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg" rows="2" placeholder="Additional details..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder sections for other modules -->
+            <div id="roles" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl mx-auto mb-4">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Role Management</h3>
+                    <p class="text-gray-500 mb-4">Configure user roles and module permissions</p>
+                    <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">Configure Roles</button>
+                </div>
+            </div>
+
+            <div id="telecom" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 text-2xl mx-auto mb-4">
+                        <i class="fas fa-signal"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Telecom Providers</h3>
+                    <p class="text-gray-500 mb-4">Manage telecom companies for recharge services</p>
+                    <button class="px-4 py-2 bg-purple-600 text-white rounded-lg">Add Provider</button>
+                </div>
+            </div>
+
+            <div id="telecom-payment" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Telecom Payment</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                            <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Select Company</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                <option>Etisalat</option>
+                                <option>DU</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Amount (AED)</label>
+                            <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="0.00">
+                        </div>
+                    </div>
+                    <button class="mt-4 px-6 py-2 bg-purple-600 text-white rounded-lg">Record Payment</button>
+                </div>
+            </div>
+
+            <div id="receipts" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Receipt Entry</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                            <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Receipt Type</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+                                <option>Service Income</option>
+                                <option>Other Income</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Amount (AED)</label>
+                            <input type="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="0.00">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Narration</label>
+                            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="Description">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="expense-types" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-600 text-2xl mx-auto mb-4">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Expense Types</h3>
+                    <p class="text-gray-500">Manage expense categories</p>
+                </div>
+            </div>
+
+            <div id="receipt-types" class="section-content hidden fade-in">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600 text-2xl mx-auto mb-4">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Receipt Types</h3>
+                    <p class="text-gray-500">Manage additional income types</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Add Customer Modal -->
+    <div id="addCustomerModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gray-800">Add New Customer</h3>
+                <button onclick="closeModal('addCustomerModal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Enter customer name">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Mobile Number</label>
+                    <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="+971 XX XXX XXXX">
+                </div>
+                div class="flex gap-3 pt-4">
+                    <button onclick="closeModal('addCustomerModal')" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">Cancel</button>
+                    <button class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Save Customer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Tax Modal -->
+    <div id="addTaxModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gray-800">Add New Tax</h3>
+                <button onclick="closeModal('addTaxModal')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tax Name</label>
+                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="e.g., Value Added Tax">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Short Name</label>
+                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="e.g., VAT">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Percentage (%)</label>
+                    <input type="number" step="0.01" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="5.00">
+                </div>
+                <div class="flex gap-3 pt-4">
+                    <button onclick="closeModal('addTaxModal')" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">Cancel</button>
+                    <button class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Save Tax</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set current date
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+
+        // Sidebar toggle for mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        // Show section function
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update page title
+            const titles = {
+                'dashboard': 'Dashboard',
+                'business-profile': 'Business Profile',
+                'tax': 'Tax Management',
+                'customers': 'Customer Management',
+                'suppliers': 'Supplier Management',
+                'roles': 'Role Management',
+                'staff': 'Staff Management',
+                'products': 'Product Management',
+                'telecom': 'Telecom Providers',
+                'expense-types': 'Expense Types',
+                'receipt-types': 'Receipt Types',
+                'sales': 'New Sales Invoice',
+                'purchases': 'New Purchase Order',
+                'telecom-payment': 'Telecom Payment',
+                'expenses': 'Expense Entry',
+                'receipts': 'Receipt Entry',
+                'mobile-recharge': 'Mobile Recharge',
+                'warranty': 'Warranty Claim',
+                'service-receipt': 'New Service Request',
+                'service-delivery': 'Service Delivery'
+            };
+            document.getElementById('page-title').textContent = titles[sectionId] || 'Dashboard';
+            
+            // Update active sidebar item
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Close sidebar on mobile after selection
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+            }
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('fixed')) {
+                event.target.classList.add('hidden');
+            }
+        }
+
+        // Mobile recharge balance update simulation
+        function updateBalance() {
+            const select = event.target;
+            const balanceDisplay = document.getElementById('balanceDisplay');
+            const balanceAmount = document.getElementById('balanceAmount');
+            
+            if (select.value) {
+                const balances = {
+                    'etisalat': 'AED 12,450.00',
+                    'du': 'AED 8,320.00',
+                    'virgin': 'AED 3,150.00'
+                };
+                balanceAmount.textContent = balances[select.value];
+                balanceDisplay.classList.remove('hidden');
+            } else {
+                balanceDisplay.classList.add('hidden');
+            }
+        }
+
+        // Add animation to cards on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
